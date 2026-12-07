@@ -1,0 +1,122 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Clientes | Sugar Bloom{% endblock %}
+
+{% block nav_clientes %}active{% endblock %}
+
+{% block page_heading %}Gestión de clientes{% endblock %}
+
+{% block content %}
+
+<div class="page-toolbar">
+    <div>
+        <h2 class="section-title">Nuestros clientes</h2>
+        <p class="section-description">
+            Administra la información de tus clientes particulares y empresas.
+        </p>
+    </div>
+
+    <a href="{% url 'clientes:crear' %}" class="primary-button">
+        + Registrar cliente
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="client-toolbar">
+        <form method="get" class="search-form">
+            <input
+                type="search"
+                name="q"
+                value="{{ busqueda }}"
+                class="form-control"
+                placeholder="Buscar por nombre, RUT, teléfono o correo..."
+            >
+
+            <button type="submit" class="primary-button">
+                Buscar
+            </button>
+
+            {% if busqueda %}
+                <a href="{% url 'clientes:lista' %}"
+                   class="secondary-button">
+                    Limpiar
+                </a>
+            {% endif %}
+        </form>
+
+        <span class="total-label">
+            {{ total_clientes }} resultado(s)
+        </span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Tipo</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cliente in clientes %}
+                    <tr>
+                        <td>
+                            <strong>{{ cliente.nombre }}</strong>
+                        </td>
+
+                        <td>{{ cliente.rut|default:"—" }}</td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ cliente.get_tipo_cliente_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ cliente.telefono|default:"—" }}</td>
+
+                        <td>{{ cliente.correo|default:"—" }}</td>
+
+                        <td>
+                            <div class="table-actions">
+                                <a
+                                    href="{% url 'clientes:editar' cliente.pk %}"
+                                    class="action-link"
+                                >
+                                    Editar
+                                </a>
+
+                                <a
+                                    href="{% url 'clientes:eliminar' cliente.pk %}"
+                                    class="action-link danger-link"
+                                >
+                                    Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty-message">
+                            {% if busqueda %}
+                                No encontramos clientes con esa búsqueda.
+                            {% else %}
+                                Todavía no tienes clientes registrados.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

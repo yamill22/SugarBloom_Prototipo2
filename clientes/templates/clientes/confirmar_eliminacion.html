@@ -1,0 +1,51 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Eliminar cliente | Sugar Bloom{% endblock %}
+
+{% block page_heading %}Eliminar cliente{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <div class="form-heading">
+        <h2>¿Eliminar este cliente?</h2>
+
+        <p>
+            Estás por eliminar el siguiente registro:
+        </p>
+    </div>
+
+    <div class="delete-summary">
+        <strong>{{ cliente.nombre }}</strong>
+        <span>RUT: {{ cliente.rut|default:"No registrado" }}</span>
+        <span>Teléfono: {{ cliente.telefono|default:"No registrado" }}</span>
+    </div>
+
+    <p class="help-text">
+        Esta operación requiere confirmación.
+        Los clientes asociados a cotizaciones no pueden eliminarse
+        para proteger su historial.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-actions">
+
+            <a href="{% url 'clientes:lista' %}"
+               class="secondary-button">
+                Volver
+            </a>
+
+            <button type="submit" class="danger-button">
+                Confirmar eliminación
+            </button>
+
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

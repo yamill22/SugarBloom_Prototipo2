@@ -34,7 +34,8 @@
                 <span>⌂</span> Resumen
             </a>
 
-            <a href="{% url 'admin:clientes_cliente_changelist' %}" class="nav-link">
+            <a href="{% url 'clientes:lista' %}"
+                class="nav-link {% block nav_clientes %}{% endblock %}">
                 <span>♙</span> Clientes
             </a>
 
@@ -95,10 +96,22 @@
             </div>
         </header>
 
-        <section class="page-content">
-            {% block content %}
-            {% endblock %}
-        </section>
+    <section class="page-content">
+
+        {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+
+    </section>
 
         <footer class="footer">
             Sugar Bloom · Sistema de gestión interna

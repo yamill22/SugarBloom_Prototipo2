@@ -9,4 +9,7 @@ urlpatterns = [
 
     path("", include("core.urls")),
 
+    path("clientes/", include("clientes.urls")),
+
+
 ]
