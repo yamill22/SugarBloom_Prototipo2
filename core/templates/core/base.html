@@ -1,0 +1,112 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Sugar Bloom{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">SB</div>
+            <div>
+                <h2>Sugar Bloom</h2>
+                <span>Gestión de catering</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENÚ PRINCIPAL</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{% url 'core:dashboard' %}"
+               class="nav-link {% block nav_dashboard %}{% endblock %}">
+                <span>⌂</span> Resumen
+            </a>
+
+            <a href="{% url 'admin:clientes_cliente_changelist' %}" class="nav-link">
+                <span>♙</span> Clientes
+            </a>
+
+            <a href="{% url 'admin:catalogo_producto_changelist' %}" class="nav-link">
+                <span>◇</span> Catálogo
+            </a>
+
+            <a href="{% url 'admin:cotizaciones_cotizacion_changelist' %}" class="nav-link">
+                <span>▤</span> Cotizaciones
+            </a>
+
+            <div class="menu-label secondary-label">GESTIÓN</div>
+
+            <div class="nav-link disabled">
+                <span>▦</span> Agenda
+                <small>Próximamente</small>
+            </div>
+
+            <div class="nav-link disabled">
+                <span>＄</span> Pagos
+                <small>Próximamente</small>
+            </div>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ request.user.username|slice:":1"|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <span>Administradora</span>
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'core:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">PANEL DE ADMINISTRACIÓN</span>
+                <h1>{% block page_heading %}Resumen general{% endblock %}</h1>
+            </div>
+
+            <div class="topbar-date">
+                Sistema interno<br>
+                <strong>Sugar Bloom</strong>
+            </div>
+        </header>
+
+        <section class="page-content">
+            {% block content %}
+            {% endblock %}
+        </section>
+
+        <footer class="footer">
+            Sugar Bloom · Sistema de gestión interna
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

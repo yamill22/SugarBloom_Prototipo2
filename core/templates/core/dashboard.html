@@ -1,0 +1,120 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Resumen | Sugar Bloom{% endblock %}
+
+{% block nav_dashboard %}active{% endblock %}
+
+{% block page_heading %}Resumen general{% endblock %}
+
+{% block content %}
+
+<div class="welcome-card">
+    <h2>¡Bienvenida a Sugar Bloom! 🌸</h2>
+    <p>
+        Administra tus clientes, cotizaciones y productos
+        desde un solo lugar.
+    </p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Clientes registrados</div>
+        <div class="stat-value">{{ clientes_total }}</div>
+        <div class="stat-description">Base de clientes</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Productos activos</div>
+        <div class="stat-value">{{ productos_activos }}</div>
+        <div class="stat-description">Catálogo actual</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Cotizaciones totales</div>
+        <div class="stat-value">{{ cotizaciones_total }}</div>
+        <div class="stat-description">Presupuestos registrados</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Cotizaciones pendientes</div>
+        <div class="stat-value">{{ cotizaciones_pendientes }}</div>
+        <div class="stat-description">Por gestionar</div>
+    </div>
+
+</div>
+
+<div class="content-card">
+
+    <div class="card-heading">
+        <h3>Últimas cotizaciones</h3>
+
+        <a href="{% url 'admin:cotizaciones_cotizacion_changelist' %}"
+           class="primary-button">
+            Ver cotizaciones
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Número</th>
+                    <th>Cliente</th>
+                    <th>Fecha del evento</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cotizacion in ultimas_cotizaciones %}
+                    <tr>
+                        <td>{{ cotizacion.numero }}</td>
+                        <td>{{ cotizacion.cliente.nombre }}</td>
+                        <td>{{ cotizacion.fecha_evento|date:"d/m/Y" }}</td>
+                        <td>{{ cotizacion.get_estado_display }}</td>
+                        <td>${{ cotizacion.total|floatformat:0 }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            Todavía no hay cotizaciones registradas.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<div style="margin-top: 22px;" class="content-card">
+    <div class="card-heading">
+        <h3>Accesos rápidos</h3>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+
+        <a href="{% url 'admin:cotizaciones_cotizacion_add' %}"
+           class="primary-button">
+            + Nueva cotización
+        </a>
+
+        <a href="{% url 'admin:clientes_cliente_add' %}"
+           class="primary-button">
+            + Registrar cliente
+        </a>
+
+        <a href="{% url 'admin:catalogo_producto_add' %}"
+           class="primary-button">
+            + Agregar producto
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

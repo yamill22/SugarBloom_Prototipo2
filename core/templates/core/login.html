@@ -1,0 +1,82 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | Sugar Bloom</title>
+
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <div class="login-card">
+
+        <div class="brand-logo">SB</div>
+
+        <h1>Sugar Bloom</h1>
+
+        <p>
+            Sistema de gestión interna.
+            Ingresa con tus credenciales para continuar.
+        </p>
+
+        {% if form.errors %}
+            <p class="errorlist">
+                Usuario o contraseña incorrectos.
+                Inténtalo nuevamente.
+            </p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <p>
+                <label for="id_username">Usuario</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Ingresa tu usuario"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </p>
+
+            <p>
+                <label for="id_password">Contraseña</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Ingresa tu contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+            </p>
+
+            <input
+                type="hidden"
+                name="next"
+                value="{{ next }}"
+            >
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
