@@ -8,7 +8,7 @@
 
     <title>{% block title %}Sugar Bloom{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}?v=2">
 </head>
 
 <body>
@@ -54,10 +54,9 @@
                 <span>▦</span> Agenda
             </a>
 
-            <div class="nav-link disabled">
-                <span>＄</span> Pagos
-                <small>Próximamente</small>
-            </div>
+            <a href="{% url 'pagos:lista' %}" class="nav-link">
+                <span>$</span> Pagos
+            </a>
 
         </nav>
 

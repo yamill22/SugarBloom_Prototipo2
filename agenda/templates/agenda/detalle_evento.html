@@ -44,6 +44,11 @@
        class="btn-secondary">
         Ver cotización original
     </a>
+
+    <a href="{% url 'pagos:detalle' evento.pk %}" class="btn-primary">
+        Ver abonos y saldo
+    </a>
+
 </div>
 
 {% if evento.estado == "PROGRAMADO" %}

@@ -17,4 +17,6 @@ urlpatterns = [
 
     path("agenda/", include("agenda.urls")),
 
+    path("pagos/", include("pagos.urls")),
+
 ]

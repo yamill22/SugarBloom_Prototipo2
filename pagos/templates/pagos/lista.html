@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Control de abonos</h1>
+        <p>Consulta los pagos recibidos y los saldos pendientes.</p>
+    </div>
+</div>
+
+<div class="panel table-panel">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Cotización</th>
+                <th>Cliente</th>
+                <th>Fecha del evento</th>
+                <th>Total</th>
+                <th>Abonado</th>
+                <th>Saldo pendiente</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for evento in eventos %}
+                <tr>
+                    <td>{{ evento.cotizacion.numero }}</td>
+                    <td>{{ evento.cotizacion.cliente.nombre }}</td>
+                    <td>{{ evento.fecha|date:"d/m/Y" }}</td>
+                    <td>${{ evento.cotizacion.total|floatformat:0 }}</td>
+                    <td>${{ evento.total_abonado|floatformat:0 }}</td>
+                    <td>
+                        <strong>${{ evento.saldo_pendiente|floatformat:0 }}</strong>
+                    </td>
+                    <td>{{ evento.get_estado_display }}</td>
+                    <td>
+                        <a href="{% url 'pagos:detalle' evento.pk %}">
+                            Ver abonos
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="8">Todavía no hay eventos registrados.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

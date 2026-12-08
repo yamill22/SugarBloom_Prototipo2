@@ -1,0 +1,71 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Abonos de {{ evento.cotizacion.numero }}</h1>
+        <p>{{ evento.cotizacion.cliente.nombre }} · {{ evento.fecha|date:"d/m/Y" }}</p>
+    </div>
+
+    <a href="{% url 'pagos:lista' %}" class="btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="payment-summary">
+    <div class="panel">
+        <span>Total de la cotización</span>
+        <h2>${{ evento.cotizacion.total|floatformat:0 }}</h2>
+    </div>
+
+    <div class="panel">
+        <span>Total abonado</span>
+        <h2>${{ total_abonado|floatformat:0 }}</h2>
+    </div>
+
+    <div class="panel">
+        <span>Saldo pendiente</span>
+        <h2>${{ saldo_pendiente|floatformat:0 }}</h2>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="section-heading">
+        <h2>Historial de abonos</h2>
+
+        {% if evento.estado == "PROGRAMADO" and saldo_pendiente > 0 %}
+            <a href="{% url 'pagos:registrar' evento.pk %}" class="btn-primary">
+                + Registrar abono
+            </a>
+        {% endif %}
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Fecha de pago</th>
+                <th>Método</th>
+                <th>Monto</th>
+                <th>Observaciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for pago in abonos %}
+                <tr>
+                    <td>{{ pago.fecha_pago|date:"d/m/Y" }}</td>
+                    <td>{{ pago.get_metodo_display }}</td>
+                    <td>${{ pago.monto|floatformat:0 }}</td>
+                    <td>{{ pago.observaciones|default:"—" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">Todavía no se han registrado abonos.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
