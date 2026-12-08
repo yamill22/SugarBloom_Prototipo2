@@ -1,0 +1,152 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Catálogo | Sugar Bloom{% endblock %}
+{% block page_heading %}Catálogo de productos{% endblock %}
+{% block nav_catalogo %}active{% endblock %}
+
+{% block content %}
+
+<div class="page-toolbar">
+    <div>
+        <h2 class="section-title">Nuestros productos</h2>
+        <p class="section-description">
+            Administra los productos y servicios utilizados en las cotizaciones.
+        </p>
+    </div>
+
+    <a href="{% url 'catalogo:crear' %}" class="primary-button">
+        + Agregar producto
+    </a>
+</div>
+
+<div class="content-card">
+
+    <div class="client-toolbar">
+
+        <form method="get" class="search-form">
+
+            <input
+                type="search"
+                name="q"
+                value="{{ busqueda }}"
+                class="form-control"
+                placeholder="Buscar productos..."
+            >
+
+            <input type="hidden" name="estado" value="{{ estado }}">
+
+            <button type="submit" class="primary-button">
+                Buscar
+            </button>
+
+        </form>
+
+        <form method="get">
+            <input type="hidden" name="q" value="{{ busqueda }}">
+
+            <select
+                name="estado"
+                class="form-control"
+                onchange="this.form.submit()"
+            >
+                <option value="activos" {% if estado == "activos" %}selected{% endif %}>
+                    Activos
+                </option>
+
+                <option value="inactivos" {% if estado == "inactivos" %}selected{% endif %}>
+                    Inactivos
+                </option>
+
+                <option value="todos" {% if estado == "todos" %}selected{% endif %}>
+                    Todos
+                </option>
+            </select>
+        </form>
+
+    </div>
+
+    <p class="total-label">
+        {{ total_productos }} producto(s) encontrados
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Descripción</th>
+                    <th>Precio unitario</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for producto in productos %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ producto.nombre }}</strong>
+                        </td>
+
+                        <td>{{ producto.descripcion|default:"—"|truncatechars:55 }}</td>
+
+                        <td>
+                            ${{ producto.precio_unitario|floatformat:0 }}
+                        </td>
+
+                        <td>
+                            {% if producto.activo %}
+                                <span class="status-badge status-active">Activo</span>
+                            {% else %}
+                                <span class="status-badge status-inactive">Inactivo</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="table-actions">
+
+                                <a href="{% url 'catalogo:editar' producto.pk %}"
+                                   class="action-link">
+                                    Editar
+                                </a>
+
+                                <form method="post"
+                                      action="{% url 'catalogo:cambiar_estado' producto.pk %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="action-button">
+                                        {% if producto.activo %}
+                                            Desactivar
+                                        {% else %}
+                                            Activar
+                                        {% endif %}
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            No se encontraron productos.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

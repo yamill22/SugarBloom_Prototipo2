@@ -709,3 +709,33 @@ td {
         gap: 7px;
     }
 }
+
+
+
+.status-active {
+    background: #E6F2EA;
+    color: #356B4C;
+}
+
+.status-inactive {
+    background: #F4E6E8;
+    color: #A34A5C;
+}
+
+.action-button {
+    border: none;
+    background: transparent;
+    color: #B64C61;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    text-decoration: underline;
+}
+
+select.form-control {
+    min-width: 120px;
+}

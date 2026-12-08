@@ -39,7 +39,8 @@
                 <span>♙</span> Clientes
             </a>
 
-            <a href="{% url 'admin:catalogo_producto_changelist' %}" class="nav-link">
+            <a href="{% url 'catalogo:lista' %}"
+                class="nav-link {% block nav_catalogo %}{% endblock %}">
                 <span>◇</span> Catálogo
             </a>
 

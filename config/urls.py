@@ -11,5 +11,6 @@ urlpatterns = [
 
     path("clientes/", include("clientes.urls")),
 
+    path("catalogo/", include("catalogo.urls")),
 
 ]
