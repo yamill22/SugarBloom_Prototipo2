@@ -13,4 +13,6 @@ urlpatterns = [
 
     path("catalogo/", include("catalogo.urls")),
 
+    path("cotizaciones/", include("cotizaciones.urls")),
+
 ]

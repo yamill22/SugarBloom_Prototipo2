@@ -1,0 +1,91 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Cotizaciones</h1>
+        <p>Administra las cotizaciones de Sugar Bloom.</p>
+    </div>
+
+    <a href="{% url 'cotizaciones:crear' %}" class="btn-primary">
+        + Nueva cotización
+    </a>
+</div>
+
+<form method="GET" class="filters-bar">
+    <input
+        type="text"
+        name="q"
+        placeholder="Buscar por número, cliente o evento..."
+        value="{{ busqueda }}"
+    >
+
+    <select name="estado">
+        <option value="">Todos los estados</option>
+        <option value="PENDIENTE"
+            {% if estado_seleccionado == "PENDIENTE" %}selected{% endif %}>
+            Pendientes
+        </option>
+        <option value="APROBADA"
+            {% if estado_seleccionado == "APROBADA" %}selected{% endif %}>
+            Aprobadas
+        </option>
+        <option value="RECHAZADA"
+            {% if estado_seleccionado == "RECHAZADA" %}selected{% endif %}>
+            Rechazadas
+        </option>
+    </select>
+
+    <button type="submit" class="btn-secondary">Filtrar</button>
+</form>
+
+<div class="panel table-panel">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Cliente</th>
+                <th>Evento</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for cotizacion in cotizaciones %}
+                <tr>
+                    <td>{{ cotizacion.numero }}</td>
+                    <td>{{ cotizacion.cliente.nombre }}</td>
+                    <td>{{ cotizacion.tipo_evento }}</td>
+                    <td>{{ cotizacion.fecha_evento|date:"d/m/Y" }}</td>
+                    <td>${{ cotizacion.total|floatformat:0 }}</td>
+                    <td>
+                        <span class="status status-{{ cotizacion.estado|lower }}">
+                            {{ cotizacion.get_estado_display }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{% url 'cotizaciones:detalle' cotizacion.pk %}">
+                            Ver
+                        </a>
+
+                        {% if cotizacion.estado == "PENDIENTE" %}
+                            <a href="{% url 'cotizaciones:editar' cotizacion.pk %}">
+                                Editar
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="7">Todavía no existen cotizaciones.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

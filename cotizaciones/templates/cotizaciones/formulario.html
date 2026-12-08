@@ -1,0 +1,175 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>{{ titulo }}</h1>
+        <p>Completa los datos del evento y agrega los productos solicitados.</p>
+    </div>
+    <a href="{% url 'cotizaciones:lista' %}" class="btn-secondary">
+        Volver
+    </a>
+</div>
+
+<form method="POST" class="quote-form">
+    {% csrf_token %}
+
+    {% if formulario.errors %}
+        <div class="form-errors">
+            {{ formulario.errors }}
+        </div>
+    {% endif %}
+
+    <section class="panel">
+        <h2>Datos de la cotización</h2>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label>{{ formulario.cliente.label }}</label>
+                {{ formulario.cliente }}
+                {{ formulario.cliente.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>{{ formulario.fecha_evento.label }}</label>
+                {{ formulario.fecha_evento }}
+                {{ formulario.fecha_evento.errors }}
+            </div>
+
+            <div class="form-group">
+                <label>{{ formulario.tipo_evento.label }}</label>
+                {{ formulario.tipo_evento }}
+                {{ formulario.tipo_evento.errors }}
+            </div>
+
+            <div class="form-group full-width">
+                <label>{{ formulario.observaciones.label }}</label>
+                {{ formulario.observaciones }}
+                {{ formulario.observaciones.errors }}
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>Productos y servicios</h2>
+                <p>Selecciona los productos y sus cantidades.</p>
+            </div>
+
+            <button type="button" id="agregar-producto" class="btn-secondary">
+                + Agregar producto
+            </button>
+        </div>
+
+        {{ formset.management_form }}
+
+        {% if formset.non_form_errors %}
+            <div class="form-errors">
+                {{ formset.non_form_errors }}
+            </div>
+        {% endif %}
+
+        <div id="productos-container">
+
+            {% for linea in formset %}
+                <div class="quote-line"
+                     data-original-product="{{ linea.instance.producto_id|default:'' }}"
+                     data-original-price="{{ linea.instance.precio_unitario|default:'0' }}">
+
+                    {% for hidden in linea.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+
+                    <div class="form-group product-field">
+                        <label>Producto</label>
+                        {{ linea.producto }}
+                        {{ linea.producto.errors }}
+                    </div>
+
+                    <div class="form-group quantity-field">
+                        <label>Cantidad</label>
+                        {{ linea.cantidad }}
+                        {{ linea.cantidad.errors }}
+                    </div>
+
+                    <div class="line-subtotal">
+                        <label>Subtotal</label>
+                        <strong data-line-subtotal>$0</strong>
+                    </div>
+
+                    {% if formset.can_delete %}
+                        <div class="delete-field">
+                            <label>Eliminar</label>
+                            {{ linea.DELETE }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <template id="empty-form-template">
+            <div class="quote-line"
+                 data-original-product=""
+                 data-original-price="0">
+
+                {% for hidden in formset.empty_form.hidden_fields %}
+                    {{ hidden }}
+                {% endfor %}
+
+                <div class="form-group product-field">
+                    <label>Producto</label>
+                    {{ formset.empty_form.producto }}
+                </div>
+
+                <div class="form-group quantity-field">
+                    <label>Cantidad</label>
+                    {{ formset.empty_form.cantidad }}
+                </div>
+
+                <div class="line-subtotal">
+                    <label>Subtotal</label>
+                    <strong data-line-subtotal>$0</strong>
+                </div>
+
+                <div class="delete-field">
+                    <label>Eliminar</label>
+                    {{ formset.empty_form.DELETE }}
+                </div>
+            </div>
+        </template>
+
+        <div class="totals-preview">
+            <div>
+                <span>Subtotal</span>
+                <strong id="preview-subtotal">$0</strong>
+            </div>
+            <div>
+                <span>IVA ({{ cotizacion.porcentaje_iva|default:'19' }}%)</span>
+                <strong id="preview-iva">$0</strong>
+            </div>
+            <div class="total-final">
+                <span>Total</span>
+                <strong id="preview-total">$0</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="form-actions">
+        <a href="{% url 'cotizaciones:lista' %}" class="btn-secondary">
+            Cancelar
+        </a>
+        <button type="submit" class="btn-primary">
+            Guardar cotización
+        </button>
+    </div>
+</form>
+
+{{ productos_data|json_script:"productos-data" }}
+
+<script src="{% static 'cotizaciones/js/cotizador.js' %}" defer></script>
+
+{% endblock %}
