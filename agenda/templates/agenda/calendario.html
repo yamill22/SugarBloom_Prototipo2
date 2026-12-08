@@ -1,0 +1,65 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Agenda</h1>
+        <p>Organización mensual de los eventos de Sugar Bloom.</p>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="calendar-heading">
+        <a class="btn-secondary"
+           href="?month={{ mes_anterior }}&year={{ anio_anterior }}">
+            ← Anterior
+        </a>
+
+        <h2>{{ nombre_mes }} {{ anio }}</h2>
+
+        <a class="btn-secondary"
+           href="?month={{ mes_siguiente }}&year={{ anio_siguiente }}">
+            Siguiente →
+        </a>
+    </div>
+
+    <div class="calendar-grid">
+        {% for nombre in "Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo"|cut:" "|make_list %}
+        {% endfor %}
+
+        <div class="calendar-day-name">Lunes</div>
+        <div class="calendar-day-name">Martes</div>
+        <div class="calendar-day-name">Miércoles</div>
+        <div class="calendar-day-name">Jueves</div>
+        <div class="calendar-day-name">Viernes</div>
+        <div class="calendar-day-name">Sábado</div>
+        <div class="calendar-day-name">Domingo</div>
+
+        {% for semana in semanas %}
+            {% for dia in semana %}
+                <div class="calendar-day
+                    {% if not dia.es_mes_actual %}other-month{% endif %}
+                    {% if dia.es_hoy %}today{% endif %}">
+
+                    <div class="calendar-date">
+                        {{ dia.fecha.day }}
+                    </div>
+
+                    {% for evento in dia.eventos %}
+                        <a href="{% url 'agenda:detalle' evento.pk %}"
+                           class="calendar-event
+                           {% if evento.estado == 'CANCELADO' %}event-cancelled{% endif %}">
+                            {{ evento.cotizacion.cliente.nombre }}
+                            {% if evento.hora_inicio %}
+                                · {{ evento.hora_inicio|time:"H:i" }}
+                            {% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

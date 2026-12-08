@@ -83,6 +83,15 @@
     <button type="button" class="btn-primary" id="copiar-resumen">
         Copiar resumen
     </button>
+
+
+    {% if cotizacion.estado == "PENDIENTE" %}
+    <a href="{% url 'agenda:agendar_cotizacion' cotizacion.pk %}"
+       class="btn-primary">
+        Aprobar y agendar
+    </a>
+    {% endif %}
+
 </div>
 
 <textarea id="resumen-cotizacion" hidden> {{ cotizacion.numero }}

@@ -15,4 +15,6 @@ urlpatterns = [
 
     path("cotizaciones/", include("cotizaciones.urls")),
 
+    path("agenda/", include("agenda.urls")),
+
 ]

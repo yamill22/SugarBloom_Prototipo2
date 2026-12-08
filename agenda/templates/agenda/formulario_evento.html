@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>{{ titulo }}</h1>
+        <p>Completa los datos necesarios para organizar el evento.</p>
+    </div>
+
+    <a href="{% url 'agenda:calendario' %}" class="btn-secondary">
+        Volver a la agenda
+    </a>
+</div>
+
+{% if cotizacion %}
+<div class="panel">
+    <h2>Datos de la cotización</h2>
+    <p><strong>Número:</strong> {{ cotizacion.numero }}</p>
+    <p><strong>Cliente:</strong> {{ cotizacion.cliente.nombre }}</p>
+    <p><strong>Tipo de evento:</strong> {{ cotizacion.tipo_evento }}</p>
+    <p><strong>Total:</strong> ${{ cotizacion.total|floatformat:0 }}</p>
+</div>
+{% endif %}
+
+<form method="POST" class="panel">
+    {% csrf_token %}
+
+    {% if formulario.non_field_errors %}
+        <div class="form-errors">
+            {{ formulario.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% for campo in formulario %}
+        <div class="form-group event-form-group">
+            <label>{{ campo.label }}</label>
+            {{ campo }}
+            {{ campo.errors }}
+        </div>
+    {% endfor %}
+
+    <div class="form-actions">
+        <a href="{% url 'agenda:calendario' %}" class="btn-secondary">
+            Cancelar
+        </a>
+
+        <button type="submit" class="btn-primary">
+            {% if evento %}Guardar cambios{% else %}Aprobar y agendar{% endif %}
+        </button>
+    </div>
+</form>
+
+{% endblock %}
